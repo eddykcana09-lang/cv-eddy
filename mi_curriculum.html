@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Currículum - Portafolio</title>
+    <style>
+        /* === VARIABLES DE COLOR (Flat Design) === */
+        :root {
+            --color-principal: #2980b9; /* Azul Flat */
+            --color-secundario: #5dade2; /* Celeste Flat */
+            --color-fondo: #ecf0f1; /* Gris muy claro */
+            --color-texto: #2c3e50; /* Azul oscuro casi gris para textos */
+            --color-blanco: #ffffff;
+            --color-hover: #1f618d; /* Azul más oscuro para interacciones */
+        }
+
+        /* === RESET Y TIPOGRAFÍA === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth; /* Movimiento suave al navegar por los enlaces */
+        }
+
+        body {
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* === BARRA DE NAVEGACIÓN === */
+        header {
+            background-color: var(--color-principal);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 70px;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%;
+        }
+
+        .logo {
+            color: var(--color-blanco);
+            font-size: 24px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+        }
+
+        /* Enlaces de navegación */
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            color: var(--color-blanco);
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            background-color: var(--color-secundario);
+            color: var(--color-blanco);
+        }
+
+        /* === BOTÓN HAMBURGUESA (Oculto en Escritorio) === */
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        .hamburger .bar {
+            display: block;
+            width: 25px;
+            height: 3px;
+            margin: 5px auto;
+            background-color: var(--color-blanco);
+            transition: all 0.4s ease-in-out; /* Animación fluida de las barras */
+        }
+
+        /* === SECCIONES PRINCIPALES === */
+        main {
+            margin-top: 70px; /* Para compensar el header fijo */
+        }
+
+        section {
+            min-height: 100vh;
+            padding: 80px 5%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* Hero Section (Inicio) */
+        #inicio {
+            background-color: var(--color-principal);
+            color: var(--color-blanco);
+        }
+
+        #inicio h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        #inicio h2 {
+            font-size: 1.5rem;
+            color: var(--color-secundario);
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--color-secundario);
+            color: var(--color-blanco);
+            padding: 12px 24px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 4px;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: var(--color-blanco);
+            color: var(--color-principal);
+        }
+
+        /* Secciones Alternas */
+        .seccion-clara {
+            background-color: var(--color-blanco);
+        }
+
+        .seccion-oscura {
+            background-color: var(--color-fondo);
+        }
+
+        .titulo-seccion {
+            font-size: 2.5rem;
+            color: var(--color-principal);
+            margin-bottom: 40px;
+            text-transform: uppercase;
+        }
+
+        /* Tarjetas de Experiencia (Flat Design) */
+        .contenedor-experiencia {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .tarjeta {
+            background-color: var(--color-blanco);
+            padding: 30px;
+            border-left: 5px solid var(--color-secundario);
+            text-align: left;
+            /* Sombras muy sutiles o inexistentes caracterizan el Flat Design */
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05); 
+        }
+
+        .tarjeta h3 {
+            color: var(--color-principal);
+            margin-bottom: 10px;
+        }
+
+        .tarjeta span.fecha {
+            display: block;
+            color: var(--color-secundario);
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        /* Formulario de Contacto */
+        form {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            max-width: 500px;
+            gap: 15px;
+        }
+
+        form input, form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #bdc3c7;
+            border-radius: 4px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        form input:focus, form textarea:focus {
+            outline: none;
+            border-color: var(--color-secundario);
+        }
+
+        form textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        form button {
+            background-color: var(--color-principal);
+            color: var(--color-blanco);
+            border: none;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        form button:hover {
+            background-color: var(--color-hover);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--color-texto);
+            color: var(--color-fondo);
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* === RESPONSIVIDAD (Dispositivos Móviles) === */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block; /* Mostramos el botón en móviles */
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 70px;
+                left: -100%; /* Oculto fuera de la pantalla a la izquierda */
+                flex-direction: column;
+                background-color: var(--color-principal);
+                width: 100%;
+                height: calc(100vh - 70px);
+                justify-content: center;
+                align-items: center;
+                transition: left 0.5s ease-in-out; /* Movimiento fluido del menú */
+            }
+
+            .nav-links.active {
+                left: 0; /* Desliza hacia adentro suavemente */
+            }
+
+            .nav-links li {
+                margin: 20px 0;
+            }
+
+            .nav-links a {
+                font-size: 20px;
+            }
+
+            /* Animación del botón hamburguesa para convertirse en una "X" */
+            .hamburger.active .bar:nth-child(1) {
+                transform: translateY(8px) rotate(45deg);
+            }
+
+            .hamburger.active .bar:nth-child(2) {
+                opacity: 0;
+            }
+
+            .hamburger.active .bar:nth-child(3) {
+                transform: translateY(-8px) rotate(-45deg);
+            }
+
+            #inicio h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BARRA DE NAVEGACIÓN -->
+    <header>
+        <div class="logo">Mi CV</div>
+        
+        <!-- Menú de enlaces -->
+        <ul class="nav-links">
+            <li><a href="#inicio" class="enlace-menu">Inicio</a></li>
+            <li><a href="#sobre-mi" class="enlace-menu">Sobre Mí</a></li>
+            <li><a href="#experiencia" class="enlace-menu">Experiencia</a></li>
+            <li><a href="#contacto" class="enlace-menu">Contacto</a></li>
+        </ul>
+
+        <!-- Botón Hamburguesa -->
+        <button class="hamburger" aria-label="Menú">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+    </header>
+
+    <main>
+        <!-- SECCIÓN INICIO -->
+        <section id="inicio">
+            <h1>Hola, soy [Tu Nombre]</h1>
+            <h2>Profesional en [Tu Especialidad]</h2>
+            <p style="max-width: 600px; margin: 0 auto 30px; font-size: 1.1rem;">
+                Bienvenido a mi portafolio digital. Aquí podrás encontrar mi experiencia, habilidades y formas de contactarme.
+            </p>
+            <a href="#contacto" class="btn">Contáctame</a>
+        </section>
+
+        <!-- SECCIÓN SOBRE MÍ -->
+        <section id="sobre-mi" class="seccion-clara">
+            <h2 class="titulo-seccion">Sobre Mí</h2>
+            <p style="max-width: 800px; font-size: 1.1rem;">
+                Soy un profesional apasionado por el desarrollo y el diseño (reemplaza esto con tu descripción). 
+                Me caracterizo por el aprendizaje constante, el trabajo en equipo y la búsqueda de soluciones creativas. 
+                Me encanta aplicar metodologías ágiles y entregar resultados de alta calidad adaptados a las necesidades del proyecto.
+            </p>
+        </section>
+
+        <!-- SECCIÓN EXPERIENCIA -->
+        <section id="experiencia" class="seccion-oscura">
+            <h2 class="titulo-seccion">Experiencia</h2>
+            <div class="contenedor-experiencia">
+                
+                <!-- Tarjeta 1 (Con datos de ejemplo basados en el PDF adjunto) -->
+                <div class="tarjeta">
+                    <h3>Atención y Gestión de Servicios</h3>
+                    <span class="fecha">Septiembre 2023 - Presente</span>
+                    <p><strong>Empresa:</strong> Representaciones J & V Davalos E.I.R.L. (Hostal Costa del Sol)</p>
+                    <p><strong>Funciones principales:</strong> Coordinación de servicios de hospedaje para clientes corporativos (ej. Lumaxsa SAC). Gestión de facturación electrónica (Sunat) y atención al cliente.</p>
+                </div>
+
+                <!-- Tarjeta 2 -->
+                <div class="tarjeta">
+                    <h3>Puesto de Trabajo Anterior</h3>
+                    <span class="fecha">Enero 2020 - Agosto 2023</span>
+                    <p><strong>Empresa:</strong> [Nombre de la Empresa]</p>
+                    <p><strong>Funciones principales:</strong> [Descripción de tus tareas, logros principales y herramientas utilizadas durante este periodo].</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECCIÓN CONTACTO -->
+        <section id="contacto" class="seccion-clara">
+            <h2 class="titulo-seccion">Contacto</h2>
+            <form id="formulario-contacto">
+                <input type="text" placeholder="Tu Nombre" required>
+                <input type="email" placeholder="Tu Correo Electrónico" required>
+                <textarea placeholder="Déjame un mensaje..." required></textarea>
+                <button type="submit">Enviar Mensaje</button>
+            </form>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 [Tu Nombre]. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- LOGICA JAVASCRIPT -->
+    <script>
+        // Seleccionamos los elementos del DOM necesarios
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        const enlacesMenu = document.querySelectorAll('.enlace-menu');
+
+        // Función para abrir/cerrar el menú
+        const toggleMenu = () => {
+            // Alternamos la clase 'active' tanto en el botón como en el menú
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        };
+
+        // Evento click en el botón hamburguesa
+        hamburger.addEventListener('click', toggleMenu);
+
+        // Cerramos el menú automáticamente si el usuario hace clic en un enlace (ideal para móviles)
+        enlacesMenu.forEach(enlace => {
+            enlace.addEventListener('click', () => {
+                // Solo cerramos si el menú está activo (abierto)
+                if (navLinks.classList.contains('active')) {
+                    toggleMenu();
+                }
+            });
+        });
+
+        // Opcional: Prevenir el envío real del formulario para esta demostración
+        document.getElementById('formulario-contacto').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('¡Mensaje simulado enviado con éxito!');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
